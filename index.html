@@ -280,7 +280,16 @@ const WEDDING_CONFIG = {
     {src:'assets/couple-01.jpg', alt:'따뜻한 하트 조명 아래 조용호와 황예은이 머리 위로 하트를 만들며 웃고 있는 사진', caption:'함께여서 더 환한 순간'},
     {src:'assets/couple-02.jpg', alt:'커플 티셔츠를 입고 등을 맞대어 팔짱을 낀 채 웃고 있는 사진', caption:'나란히 같은 곳을 바라보며'},
     {src:'assets/couple-03.jpg', alt:'호빵맨 커플 티셔츠를 입고 손을 잡은 채 만세 포즈를 취한 사진', caption:'우리의 즐거운 발걸음'},
-    {src:'assets/couple-04.jpg', alt:'호빵맨 커플 티셔츠를 입고 세균맨과 호빵맨 인형을 들어 올리며 웃고 있는 사진', caption:'웃음이 끊이지 않는 우리'}
+    {src:'assets/couple-04.jpg', alt:'호빵맨 커플 티셔츠를 입고 세균맨과 호빵맨 인형을 들어 올리며 웃고 있는 사진', caption:'웃음이 끊이지 않는 우리'},
+    {src:'assets/couple-05.jpg', alt:'신부가 꽃다발을 들고 신랑과 마주 보며 환하게 웃고 있는 사진', caption:'눈이 마주칠 때마다', objectPosition:'center 15%'},
+    {src:'assets/couple-06.jpg', alt:'신랑이 뒤에서 신부를 안아 주며 두 사람이 함께 웃고 있는 사진', caption:'네 뒤는 내가 있을게', objectPosition:'center 40%'},
+    {src:'assets/couple-07.jpg', alt:'흰 꽃다발을 든 신부와 신랑이 얼굴을 마주하며 환하게 웃고 있는 사진', caption:'가까이서 더 선명한 우리', objectPosition:'center 25%'},
+    {src:'assets/couple-08.jpg', alt:'신부의 어깨에 손을 얹은 신랑과 꽃다발을 든 신부가 나란히 서서 미소 짓는 사진', caption:'곁에 있어 주는 것만으로', objectPosition:'center 25%'},
+    {src:'assets/couple-09.jpg', alt:'베일 아래에서 두 사람이 나란히 서서 환하게 웃고 있는 사진', caption:'하나의 베일 아래, 우리', objectPosition:'center 15%'},
+    {src:'assets/couple-10.jpg', alt:'베일을 쓴 신부와 신랑이 얼굴을 맞대고 환하게 웃고 있는 사진', caption:'숨이 닿을 만큼 가까이', objectPosition:'center 20%'},
+    {src:'assets/couple-11.jpg', alt:'‘We’re Getting married!’ 문구가 적힌 케이크를 들고 두 사람이 환하게 웃고 있는 사진', caption:'이제, 우리의 시작', objectPosition:'center 25%'},
+    {src:'assets/couple-12.jpg', alt:'흑백 사진으로, ‘We’re Getting married!’ 문구가 적힌 케이크를 들고 두 사람이 환하게 웃고 있는 사진', caption:'시간이 지나도 남을 순간', objectPosition:'center 25%'},
+    {src:'assets/couple-13.jpg', alt:'케이크를 함께 들고 내려다보며 다정하게 웃고 있는 사진', caption:'같은 곳을 바라보며', objectPosition:'center 25%'}
   ],
   accountGroups: [
     {
@@ -326,6 +335,7 @@ function renderGallery(){
   host.innerHTML = WEDDING_CONFIG.galleryImages.map(function(photo,index){
     const img=document.createElement('img');
     img.className='gallery-photo';img.src=photo.src;img.alt=photo.alt||('웨딩 사진 '+(index+1));img.loading='lazy';img.dataset.caption=photo.caption||'';
+    if(photo.objectPosition) img.style.objectPosition=photo.objectPosition;
     return img.outerHTML;
   }).join('');
   host.querySelectorAll('.gallery-photo').forEach(function(img){
